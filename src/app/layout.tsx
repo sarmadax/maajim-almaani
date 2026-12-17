@@ -2,7 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://maajim-almaani.com";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "معجم المعاني والإعجاز البياني",
     template: "%s | معجم المعاني والإعجاز البياني",
@@ -16,13 +20,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ar_SA",
-    url: "https://maajim-almaani.com",
+    url: siteUrl,
     siteName: "معجم المعاني والإعجاز البياني",
     title: "معجم المعاني والإعجاز البياني",
     description: "منصة معرفية وتعليمية متخصصة في اللغة العربية، مع التركيز على معاني الكلمات، الدلالات اللغوية، البلاغة، والإعجاز البياني في القرآن الكريم.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: `${basePath}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "معجم المعاني والإعجاز البياني",
@@ -33,10 +37,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "معجم المعاني والإعجاز البياني",
     description: "منصة معرفية وتعليمية متخصصة في اللغة العربية والإعجاز البياني في القرآن الكريم.",
-    images: ["/og-image.jpg"],
+    images: [`${basePath}/og-image.jpg`],
   },
   alternates: {
-    canonical: "https://maajim-almaani.com",
+    canonical: siteUrl,
   },
 };
 
