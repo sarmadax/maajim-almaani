@@ -276,7 +276,7 @@ export default function AudioLibraryPage() {
                         </div>
                       </section>
                     );
-                  })}
+                  })
                 )}
               </div>
             </div>
@@ -483,3 +483,4 @@ function LessonCard({ lesson, onPlay, isPlaying }: { lesson: any; onPlay: (lesso
     </GlassCard>
   );
 }
+
