@@ -26,6 +26,22 @@ export default function QuranPage() {
     );
   }, [query]);
 
+  const surahGrid = (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {filteredSurahs.map((surah, index) => (
+        <SurahCard key={surah.number} surah={surah} index={index} />
+      ))}
+    </div>
+  );
+
+  const surahList = (
+    <div className="space-y-3">
+      {filteredSurahs.map((surah, index) => (
+        <SurahListCard key={surah.number} surah={surah} index={index} />
+      ))}
+    </div>
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-bg-main">
       <Header />
@@ -48,7 +64,7 @@ export default function QuranPage() {
                 <br />
                 <span className="text-accent">السور المقررة</span>
               </h1>
-              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style="animation-delay: 100ms;">
+              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style={{ animationDelay: "100ms" }}>
                 تصفح السور المقررة في المنهج مع الآيات، التفسير، والإعجاز البياني
               </p>
             </div>
@@ -159,7 +175,7 @@ export default function QuranPage() {
                   {filteredSurahs.map((surah, index) => (
                     <SurahListCard key={surah.number} surah={surah} index={index} />
                   ))}
-                )
+                </div>
               )}
 
               {filteredSurahs.length === 0 && (

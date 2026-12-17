@@ -329,7 +329,7 @@ export default function WordDetailPage() {
                         
                         <div className="space-y-3">
                           {word.verses.map((verse, vIndex) => (
-                            <GlassCard key={verse.surah}-{verse.ayah} className="p-4">
+                            <GlassCard key={`${verse.surah}-${verse.ayah}`} className="p-4">
                               <GlassCardContent className="p-4">
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="flex-1 min-w-0">

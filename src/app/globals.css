@@ -310,8 +310,6 @@
   --transition-base: var(--transition-base);
   --transition-slow: var(--transition-slow);
   --transition-slower: var(--transition-slower);
-  --spring-bouncy: var(--spring-bouncy);
-  --spring-gentle: var(--spring-gentle);
 
   /* Z-index */
   --z-dropdown: var(--z-dropdown);

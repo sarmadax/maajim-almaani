@@ -332,23 +332,3 @@ function MemberCard({ member, index }: { member: { name: string; role: "student"
   );
 }
 
-function StatCard({ icon: Icon, value, label, color, delay }: { icon: React.ComponentType<{ className?: string }>; value: number; label: string; color: "primary" | "success" | "warning" | "info"; delay: number }) {
-  const colors = {
-    primary: "bg-primary/15 text-primary border-primary/20",
-    success: "bg-success/15 text-success border-success/20",
-    warning: "bg-warning/15 text-warning border-warning/20",
-    info: "bg-info/15 text-info border-info/20",
-  };
-
-  return (
-    <GlassCard className="text-center animate-fade-in" style={{ animationDelay: `${delay}ms` }}>
-      <GlassCardContent className="p-4">
-        <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl mx-auto mb-3 ${colors[color]}`}>
-          <Icon className="h-5 w-5" />
-        </div>
-        <div className="text-2xl font-bold arabic-heading text-text-main">{value}</div>
-        <div className="text-xs text-text-muted arabic-text">{label}</div>
-      </GlassCardContent>
-    </GlassCard>
-  );
-}
