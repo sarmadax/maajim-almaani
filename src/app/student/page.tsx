@@ -84,7 +84,7 @@ export default function StudentPage() {
     student: GraduationCap,
     teacher: Award,
     supervisor: Heart,
-  };
+  } as const;
 
   const roleColors = {
     student: "bg-success/15 text-success border-success/20",
@@ -174,9 +174,7 @@ export default function StudentPage() {
                     <div className="flex-1">
                       <SearchBox
                         placeholder="ابحث بالاسم، الدور، أو الوصف..."
-                        value={query}
-                        onChange={setQuery}
-                        placeholder="ابحث بالاسم، الدور، أو الوصف..."
+                        onSearch={setQuery}
                         autoFocus
                       />
                     </div>

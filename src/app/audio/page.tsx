@@ -2,7 +2,10 @@
 
 import { useState, useMemo } from "react";
 import { clsx } from "clsx";
-import { Play, Pause, Clock, BookOpen, Filter, X, ChevronDown, Volume2, SkipBack, SkipForward } from "lucide-react";
+import { 
+  Play, Pause, Clock, BookOpen, Filter, X, ChevronDown, Volume2, VolumeX, 
+  SkipBack, SkipForward, Mic2, Mic 
+} from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { GlassCard, GlassCardContent } from "@/components/ui/GlassCard";
@@ -11,13 +14,24 @@ import { SearchBox } from "@/components/ui/SearchBox";
 import { pdfContent } from "@/data/pdf-content";
 import { AudioLesson } from "@/types";
 
-const typeLabels = {
+const typeLabels: Record<string, { label: string; color: string; bg: string }> = {
   tafsir: { label: "تفسير", color: "text-primary", bg: "bg-primary/15" },
   tilawah: { label: "تلاوة", color: "text-success", bg: "bg-success/15" },
   tajweed: { label: "تجويد", color: "text-warning", bg: "bg-warning/15" },
 };
 
 const surahs = pdfContent.meta.surahs;
+
+const formatTime = (seconds: number): string => {
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+};
+
+const formatDuration = (str: string): number => {
+  const parts = str.split(":").map(Number);
+  return parts.length === 2 ? parts[0] * 60 + parts[1] : 0;
+};
 
 export default function AudioLibraryPage() {
   const [query, setQuery] = useState("");
@@ -48,7 +62,7 @@ export default function AudioLibraryPage() {
   }, [query, selectedSurah, selectedType]);
 
   const groupedLessons = useMemo(() => {
-    const groups: Record<number, AudioLesson[]> = {};
+    const groups: Record<number, typeof pdfContent.audioLessons[0][]> = {};
     filteredLessons.forEach(lesson => {
       if (!groups[lesson.surah]) groups[lesson.surah] = [];
       groups[lesson.surah].push(lesson);
@@ -58,15 +72,12 @@ export default function AudioLibraryPage() {
 
   const surahOrder = surahs.map(s => s.number).filter(s => groupedLessons[s]);
 
-  const formatDuration = (str: string) => str;
-
   const handlePlay = (lesson: AudioLesson) => {
     if (playingLesson === lesson.id) {
       setPlayingLesson(null);
     } else {
       setPlayingLesson(lesson.id);
       setShowPlayer(true);
-      // In real app, initialize audio player here
     }
   };
 

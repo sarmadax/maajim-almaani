@@ -183,17 +183,6 @@ export default function SearchPage() {
     }, 150);
   };
 
-  const handleResultClick = (result: SearchResult) => {
-    // Add to recent searches
-    if (query.trim()) {
-      const updated = [query, ...recentSearches.filter(s => s !== query)].slice(0, 10);
-      setRecentSearches(updated);
-      localStorage.setItem("recentSearches", JSON.stringify(updated));
-    }
-    // Navigation would happen via href
-    console.log("Navigate to:", result.href);
-  };
-
   const handleSearchTypeChange = (type: SearchResult['type']) => {
     setSearchType(type);
     if (query.trim()) {
@@ -209,6 +198,15 @@ export default function SearchPage() {
   const handleRecentClick = (recent: string) => {
     setQuery(recent);
     handleSearch(recent);
+  };
+
+  const handleResultClick = (result: SearchResult) => {
+    if (query.trim()) {
+      const updated = [query, ...recentSearches.filter(s => s !== query)].slice(0, 10);
+      setRecentSearches(updated);
+      localStorage.setItem("recentSearches", JSON.stringify(updated));
+    }
+    console.log("Navigate to:", result.href);
   };
 
   return (
@@ -230,7 +228,7 @@ export default function SearchPage() {
               <h1 className="text-4xl md:text-5xl font-bold arabic-heading text-text-main mb-4 animate-slide-up">
                 البحث المتقدم
               </h1>
-              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style="animation-delay: 100ms;">
+              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style={{ animationDelay: "100ms" }}>
                 ابحث في الكلمات، الجذور، الآيات، الطلاب، المعلمات، الدروس الصوتية، السور، والفنون البلاغية
               </p>
             </div>
@@ -246,8 +244,6 @@ export default function SearchPage() {
                 <GlassCardContent className="p-6">
                   <SearchBox
                     placeholder="ابحث عن كلمة، جذر، طالب/ة، معلم/ة، درس، سورة، أو فن بلاغي..."
-                    value={query}
-                    onChange={setQuery}
                     onSearch={handleSearch}
                     loading={loading}
                     autoFocus
@@ -261,7 +257,7 @@ export default function SearchPage() {
               </GlassCard>
 
               {/* Search Type Tabs */}
-              <div className="flex flex-wrap gap-2 mb-6 animate-slide-up" role="tablist" style="animation-delay: 100ms;">
+              <div className="flex flex-wrap gap-2 mb-6 animate-slide-up" role="tablist" style={{ animationDelay: "100ms" }}>
                 {searchTypes.map((type) => (
                   <button
                     key={type.value}
@@ -283,7 +279,7 @@ export default function SearchPage() {
               </div>
 
               {/* Filters */}
-              <div className="flex items-center justify-between mb-6 animate-slide-up" style="animation-delay: 150ms;">
+              <div className="flex items-center justify-between mb-6 animate-slide-up" style={{ animationDelay: "150ms" }}>
                 <button
                   onClick={() => setShowFilters(!showFilters)}
                   className="btn-icon glass text-text-muted hover:text-text-main hover:glass-strong"
@@ -369,7 +365,7 @@ export default function SearchPage() {
                     />
                   ))
                 ) : query ? (
-                  <GlassCard className="text-center py-16 animate-fade-in">
+                  <GlassCard className="text-center py-12 animate-fade-in">
                     <GlassCardContent>
                       <Search className="h-16 w-16 mx-auto mb-4 text-text-muted opacity-30" />
                       <h3 className="text-xl font-bold arabic-heading text-text-main mb-2">
@@ -399,7 +395,7 @@ export default function SearchPage() {
                       <h3 className="text-xl font-bold arabic-heading text-text-main mb-2">
                         ابدأ البحث
                       </h3>
-                      <p className="text-text-muted arabic-text max-w-md mx-auto mb-8">
+                      <p className="text-text-muted arabic-text max-w-md mx-auto">
                         ابحث في الكلمات القرآنية، الجذور اللغوية، أسماء الطالبات والمعلمات، الدروس الصوتية، السور، والفنون البلاغية
                       </p>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-xl mx-auto">
@@ -434,7 +430,6 @@ export default function SearchPage() {
   );
 }
 
-// Search Result Card Component
 function SearchResultCard({ result, index, onClick }: { result: SearchResult; index: number; onClick: () => void }) {
   const typeIcons: Record<string, React.ReactNode> = {
     word: <BookOpen className="h-5 w-5 text-primary" />,
@@ -499,7 +494,7 @@ function SearchResultCard({ result, index, onClick }: { result: SearchResult; in
           </div>
           <div className="flex-shrink-0 ml-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-              {typeIcons[result.type] || <Search className="h-6 w-6 text-primary" />}
+              {typeIcons[result.type] || <Search className="h-5 w-5 text-primary" />}
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { clsx } from "clsx";
-import { Award, Users, BookOpen, Search, Filter, X, Heart, ExternalLink } from "lucide-react";
+import { Award, Users, BookOpen, Search, Filter, X, Heart, ExternalLink, GraduationCap } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { GlassCard, GlassCardContent } from "@/components/ui/GlassCard";
@@ -66,10 +66,10 @@ export default function TeacherPage() {
   };
 
   const roleIcons = {
-    student: (GraduationCap: any) => null,
-    teacher: (Award: any) => null,
-    supervisor: (Heart: any) => null,
-  };
+    student: GraduationCap,
+    teacher: Award,
+    supervisor: Heart,
+  } as const;
 
   const roleColors = {
     student: "bg-success/15 text-success border-success/20",

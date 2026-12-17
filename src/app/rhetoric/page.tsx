@@ -66,8 +66,7 @@ export default function RhetoricPage() {
                 <GlassCardContent className="p-5">
                   <SearchBox
                     placeholder="ابحث في الفنون البلاغية (تشبيه، استعارة، كناية، طباق، مقابلة، إلخ)..."
-                    value={searchQuery}
-                    onChange={setSearchQuery}
+                    onSearch={setSearchQuery}
                     autoFocus
                     suggestions={[]}
                   />

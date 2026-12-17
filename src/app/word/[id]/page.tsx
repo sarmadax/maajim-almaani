@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import { clsx } from "clsx";
-import { BookOpen, Zap, Search, Copy, ExternalLink, ArrowLeft, Heart, Bookmark, BookmarkCheck, Tag } from "lucide-react";
+import { BookOpen, Zap, Search, Copy, ExternalLink, ArrowLeft, Heart, Bookmark, BookmarkCheck, Tag, Trophy, Sparkles } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { GlassCard, GlassCardContent } from "@/components/ui/GlassCard";
@@ -16,7 +16,7 @@ export default function WordDetailPage() {
   const wordId = parseInt(params.id as string);
 
   const word = useMemo(() => 
-    pdfContent.words.find((w: any) => w.id === wordId), 
+    pdfContent.words.find((w: Word) => w.id === wordId), 
     [wordId]
   );
 
@@ -106,7 +106,7 @@ export default function WordDetailPage() {
                       <Zap className="h-4 w-4" />
                       الجذر: {word.root}
                     </span>
-                    <span className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 text-accent rounded-full font-mono">
+                    <span className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/15 text-accent rounded-full font-mono">
                       <BookOpen className="h-4 w-4" />
                       سورة {surah?.name} : {word.ayah}
                     </span>
@@ -158,14 +158,7 @@ export default function WordDetailPage() {
                                 {mIndex + 1}
                               </span>
                               <div className="flex-1">
-                                <p className="arabic-text text-text-main leading-relaxed">{meaning.meaning}</p>
-                                {meaning.examples && meaning.examples.length > 0 && (
-                                  <div className="mt-3 space-y-1">
-                                    {meaning.examples.map((ex: string, i: number) => (
-                                      <p key={i} className="text-sm text-text-muted arabic-text italic">مثال: {ex}</p>
-                                    ))}
-                                  </div>
-                                )}
+                                <p className="arabic-text text-text-main leading-relaxed">{meaning.text}</p>
                               </div>
                             </div>
                           </div>
@@ -301,8 +294,8 @@ export default function WordDetailPage() {
                                     <div className="flex items-center gap-2 mb-2">
                                       <span className="px-2 py-1 bg-accent/15 text-accent rounded-full text-xs font-medium">{rhet.type}</span>
                                     </div>
-                                    <p className="arabic-text text-text-main">{rhet.description}</p>
-                                    <p className="text-sm text-text-muted arabic-text mt-1">الآية: {rhet.verse}</p>
+                                    <p className="arabic-text text-text-main">{rhet.explanation}</p>
+                                    <p className="text-sm text-text-muted arabic-text mt-1">الآية: {rhet.ayah}</p>
                                   </div>
                                 </div>
                               </GlassCardContent>
@@ -349,7 +342,7 @@ export default function WordDetailPage() {
                                     </button>
                                     <button className="btn-icon glass text-text-muted hover:text-primary hover:glass-strong" aria-label="مشاركة الآية">
                                       <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.488 9 12c0-.488-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-8.758 0l6.632-3.316m0 0a3 3 0 105.196 0l6.632 3.316m-8.758 0l-6.632 3.316m0 0a3 3 0 10-5.196 0" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.488 9 12c0-.488-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-8.758 0l6.632 3.316m0 0a3 3 0 105.196 0l6.632 3.316m-8.758 0l-6.632 3.316m0 0a3 3 0 10-5.196 0" />
                                       </svg>
                                     </button>
                                   </div>
@@ -408,8 +401,8 @@ export default function WordDetailPage() {
                         <div className="grid grid-cols-2 gap-3">
                           <StatMini label="المعاني" value={word.meanings.length} color="primary" icon={BookOpen} />
                           <StatMini label="المشتقات" value={word.derivations?.length || 0} color="accent" icon={Zap} />
-                          <StatMini label="المترادفات" value={word.synonyms?.length || 0} color="success" icon={Tag} />
-                          <StatMini label="المتضادات" value={word.antonyms?.length || 0} color="error" icon={Tag} />
+                          <StatMini label="المترادفات" value={word.synonyms?.length || 0} color="success" icon={<Tag className="h-4 w-4" />} />
+                          <StatMini label="المتضادات" value={word.antonyms?.length || 0} color="error" icon={<Tag className="h-4 w-4" />} />
                           <StatMini label="البلاغيات" value={word.rhetoric?.length || 0} color="accent" icon={Trophy} />
                           <StatMini label="الآيات" value={word.verses?.length || 0} color="info" icon={BookOpen} />
                         </div>

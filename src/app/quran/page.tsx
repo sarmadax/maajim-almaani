@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { clsx } from "clsx";
-import { BookOpen, Search, Filter, ChevronDown, Clock, Play, Mic2 } from "lucide-react";
+import { BookOpen, Search, Filter, ChevronDown, Clock, Play, Mic2, Volume2, Trophy } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { GlassCard, GlassCardContent } from "@/components/ui/GlassCard";
@@ -83,21 +83,21 @@ export default function QuranPage() {
                 delay={0}
               />
               <StatCard 
-                icon={Clock} 
+                icon={BookOpen} 
                 value={surahs.reduce((acc, s) => acc + s.ayahCount, 0)} 
                 label="إجمالي الآيات" 
                 color="success"
                 delay={100}
               />
               <StatCard 
-                icon={Clock} 
+                icon={Mic2} 
                 value={pdfContent.audioLessons.length} 
                 label="دروس صوتية" 
                 color="warning"
                 delay={200}
               />
               <StatCard 
-                icon={Clock} 
+                icon={Trophy} 
                 value={pdfContent.rhetoricCategories.length} 
                 label="فنون بلاغية" 
                 color="info"
@@ -115,8 +115,7 @@ export default function QuranPage() {
                 <GlassCardContent className="p-5">
                   <SearchBox
                     placeholder="ابحث عن سورة بالاسم أو عدد الآيات..."
-                    value={query}
-                    onChange={setQuery}
+                    onSearch={setQuery}
                     autoFocus
                     suggestions={[]}
                   />
