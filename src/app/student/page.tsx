@@ -120,7 +120,7 @@ export default function StudentPage() {
                 <br />
                 <span className="text-accent">الطلاب والمعلمات والمشرفات</span>
               </h1>
-              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style="animation-delay: 100ms;">
+              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style={{ animationDelay: "100ms" }}>
                 {allMembers.length} عضواً في فريق مبادرة "آية وحياة" - معلمات، طالبات، وإشراف مدرسي
               </p>
             </div>
@@ -312,6 +312,11 @@ function StatCard({ icon: Icon, value, label, color, delay }: { icon: React.Comp
 }
 
 function MemberCard({ member, index }: { member: { name: string; role: "student" | "teacher" | "supervisor"; surahs: number[]; description: string }; index: number }) {
+  const roleIcons = {
+    student: GraduationCap,
+    teacher: Award,
+    supervisor: Heart,
+  } as const;
   const RoleIcon = roleIcons[member.role];
   const roleColors = {
     student: "bg-success/15 text-success border-success/20",

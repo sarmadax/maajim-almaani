@@ -23,11 +23,13 @@ const searchTypes = [
   { value: "rhetoric", label: "بلاغي", icon: Trophy },
 ];
 
-const surahs: Surah[] = pdfContent.meta.surahs;
+const surahs = pdfContent.meta.surahs;
+
+type SearchType = "all" | "word" | "root" | "student" | "teacher" | "lesson" | "surah" | "rhetoric" | "verse";
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
-  const [searchType, setSearchType] = useState<SearchResult['type']>("all");
+  const [searchType, setSearchType] = useState<SearchType>("all");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -130,7 +132,7 @@ export default function SearchPage() {
         type: "surah",
         title: `سورة ${surah.name}`,
         subtitle: `${surah.ayahCount} آية`,
-        description: surah.ranges ? `المقاطع المقررة: ${surah.ranges.join("، ")}` : surah.range ? `الآيات ${surah.range.from}-${surah.range.to}` : "",
+        description: surah.ranges ? `المقاطع المقررة: ${surah.ranges.join("، ")}` : surah.range ? `الآيات ${surah.range}` : "",
         href: `/quran/${surah.number}`,
         metadata: {
           ayahCount: surah.ayahCount.toString(),
@@ -183,7 +185,7 @@ export default function SearchPage() {
     }, 150);
   };
 
-  const handleSearchTypeChange = (type: SearchResult['type']) => {
+  const handleSearchTypeChange = (type: SearchType) => {
     setSearchType(type);
     if (query.trim()) {
       handleSearch(query);

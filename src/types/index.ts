@@ -10,6 +10,7 @@ export interface Word {
   synonyms: SynonymPair[];
   antonyms: AntonymPair[];
   rhetoric: RhetoricExample[];
+  verses?: VerseRef[];
 }
 
 export interface Meaning {
@@ -24,12 +25,12 @@ export interface Derivation {
 }
 
 export interface SynonymPair {
-  pair: [string, string];
+  pair: string[];
   explanation: string;
 }
 
 export interface AntonymPair {
-  pair: [string, string];
+  pair: string[];
   explanation: string;
 }
 
@@ -37,6 +38,12 @@ export interface RhetoricExample {
   ayah: string;
   type: string;
   explanation: string;
+}
+
+export interface VerseRef {
+  surah: number;
+  ayah: number;
+  text: string;
 }
 
 export interface RhetoricCategory {
@@ -56,7 +63,7 @@ export interface AudioLesson {
   youtubeUrl: string;
   youtubeId: string;
   duration: string;
-  type: 'tafsir' | 'tilawah' | 'tajweed';
+  type: string;
   teacher: string;
 }
 
@@ -65,7 +72,7 @@ export interface Surah {
   name: string;
   ayahCount: number;
   ranges?: string[];
-  range?: { from: number; to: number };
+  range?: string;
 }
 
 export interface TeamMember {

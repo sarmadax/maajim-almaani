@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import { Suspense } from "react";
 import { useMemo } from "react";
 import { clsx } from "clsx";
 import { BookOpen, Zap, Search, Copy, ExternalLink, ArrowLeft, Heart, Bookmark, BookmarkCheck, Tag, Trophy, Sparkles } from "lucide-react";
@@ -11,7 +12,7 @@ import { GlassButton } from "@/components/ui/GlassButton";
 import { pdfContent } from "@/data/pdf-content";
 import { Word } from "@/types";
 
-export default function WordDetailPage() {
+function WordDetailPageContent() {
   const params = useParams();
   const wordId = parseInt(params.id as string);
 
@@ -233,7 +234,7 @@ export default function WordDetailPage() {
                         <div className="flex flex-wrap gap-2">
                           {word.synonyms.map((syn, i) => (
                             <span key={i} className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-success/15 text-success border border-success/20">
-                              {syn}
+                              {syn.pair.join("، ")}
                             </span>
                           ))}
                         </div>
@@ -260,7 +261,7 @@ export default function WordDetailPage() {
                         <div className="flex flex-wrap gap-2">
                           {word.antonyms.map((ant, i) => (
                             <span key={i} className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-error/15 text-error border border-error/20">
-                              {ant}
+                              {ant.pair.join("، ")}
                             </span>
                           ))}
                         </div>
@@ -401,8 +402,8 @@ export default function WordDetailPage() {
                         <div className="grid grid-cols-2 gap-3">
                           <StatMini label="المعاني" value={word.meanings.length} color="primary" icon={BookOpen} />
                           <StatMini label="المشتقات" value={word.derivations?.length || 0} color="accent" icon={Zap} />
-                          <StatMini label="المترادفات" value={word.synonyms?.length || 0} color="success" icon={<Tag className="h-4 w-4" />} />
-                          <StatMini label="المتضادات" value={word.antonyms?.length || 0} color="error" icon={<Tag className="h-4 w-4" />} />
+                          <StatMini label="المترادفات" value={word.synonyms?.length || 0} color="success" icon={Tag} />
+                          <StatMini label="المتضادات" value={word.antonyms?.length || 0} color="error" icon={Tag} />
                           <StatMini label="البلاغيات" value={word.rhetoric?.length || 0} color="accent" icon={Trophy} />
                           <StatMini label="الآيات" value={word.verses?.length || 0} color="info" icon={BookOpen} />
                         </div>
@@ -442,18 +443,33 @@ export default function WordDetailPage() {
   );
 }
 
-function StatMini({ label, value, color, icon: Icon }: { label: string; value: number; color: string; icon: React.ComponentType<{ className?: string }> }) {
-  const colors = {
-    primary: "bg-primary/15 text-primary border-primary/20",
-    accent: "bg-accent/15 text-accent border-accent/20",
-    success: "bg-success/15 text-success border-success/20",
-    error: "bg-error/15 text-error border-error/20",
-    info: "bg-info/15 text-info border-info/20",
-    warning: "bg-warning/15 text-warning border-warning/20",
-  };
-
+export default function WordDetailPage() {
   return (
-    <div className={`flex items-center gap-3 p-3 glass-subtle rounded-xl ${colors[color] || colors.primary}`}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-bg-main">
+      <div className="glass-card p-8 text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent mx-auto mb-4"></div>
+        <p className="text-text-muted arabic-text">جاري تحميل الكلمة...</p>
+      </div>
+    </div>}>
+      <WordDetailPageContent />
+    </Suspense>
+  );
+}
+
+const statColors = {
+  primary: "bg-primary/15 text-primary border-primary/20",
+  accent: "bg-accent/15 text-accent border-accent/20",
+  success: "bg-success/15 text-success border-success/20",
+  error: "bg-error/15 text-error border-error/20",
+  info: "bg-info/15 text-info border-info/20",
+  warning: "bg-warning/15 text-warning border-warning/20",
+} as const;
+
+type StatColor = keyof typeof statColors;
+
+function StatMini({ label, value, color, icon: Icon }: { label: string; value: number; color: StatColor; icon: React.ComponentType<{ className?: string }> }) {
+  return (
+    <div className={`flex items-center gap-3 p-3 glass-subtle rounded-xl ${statColors[color] || statColors.primary}`}>
       <Icon className="h-5 w-5 flex-shrink-0" />
       <div className="flex-1 min-w-0">
         <p className="text-xs text-text-muted arabic-text">{label}</p>

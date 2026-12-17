@@ -20,6 +20,8 @@ interface SearchBoxProps extends HTMLAttributes<HTMLDivElement> {
   placeholder?: string;
   onSearch?: (query: string) => void;
   onResultClick?: (result: SearchResult) => void;
+  onRecentClick?: (recent: string) => void;
+  onClearRecent?: () => void;
   suggestions?: SearchResult[];
   recentSearches?: string[];
   loading?: boolean;
@@ -34,6 +36,8 @@ export const SearchBox = forwardRef<HTMLDivElement, SearchBoxProps>(
     placeholder = "ابحث في المعجم...",
     onSearch,
     onResultClick,
+    onRecentClick,
+    onClearRecent,
     suggestions = [],
     recentSearches = [],
     loading = false,
@@ -126,6 +130,10 @@ export const SearchBox = forwardRef<HTMLDivElement, SearchBoxProps>(
       setIsOpen(false);
     }, [onSearch]);
 
+    const handleClearRecent = useCallback(() => {
+      onClearRecent?.();
+    }, [onClearRecent]);
+
     const handleSuggestionClick = useCallback((suggestion: SearchResult) => {
       onResultClick?.(suggestion);
       setQuery("");
@@ -206,9 +214,7 @@ export const SearchBox = forwardRef<HTMLDivElement, SearchBoxProps>(
                   <span className="text-sm font-medium text-text-main">عمليات البحث الأخيرة</span>
                   {recentSearches.length > 0 && (
                     <button
-                      onClick={() => {
-                        // Clear recent searches would be handled by parent
-                      }}
+                      onClick={handleClearRecent}
                       className="text-xs text-text-muted hover:text-primary"
                     >
                       مسح الكل

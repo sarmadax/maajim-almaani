@@ -105,7 +105,7 @@ export default function TeacherPage() {
                 <br />
                 <span className="text-accent">المعلمات، الطالبات، والإشراف</span>
               </h1>
-              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style="animationDelay: '100ms'">
+              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style={{ animationDelay: "100ms" }}>
                 {allMembers.length} عضواً في فريق مبادرة "آية وحياة"
               </p>
             </div>
@@ -158,8 +158,7 @@ export default function TeacherPage() {
                     <div className="flex-1">
                       <SearchBox
                         placeholder="ابحث بالاسم، الدور، أو الوصف..."
-                        value={query}
-                        onChange={setQuery}
+                        onSearch={setQuery}
                         autoFocus
                       />
                     </div>

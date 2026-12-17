@@ -51,7 +51,7 @@ export default function RhetoricPage() {
                 <br />
                 <span className="text-accent">في القرآن الكريم</span>
               </h1>
-              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style="animation-delay: 100ms;">
+              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style={{ animationDelay: "100ms" }}>
                 استكشف الفنون البلاغية في القرآن الكريم مع الشرح والأمثلة من السور المقررة
               </p>
             </div>

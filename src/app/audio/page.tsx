@@ -41,7 +41,7 @@ export default function AudioLibraryPage() {
   const [playingLesson, setPlayingLesson] = useState<string | null>(null);
   const [showPlayer, setShowPlayer] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [duration, setDuration] = useState("0:00");
   const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -96,10 +96,11 @@ export default function AudioLibraryPage() {
   };
 
   const handleSkip = (seconds: number) => {
-    setCurrentTime(prev => Math.max(0, Math.min(duration, prev + seconds)));
+    setCurrentTime(prev => Math.max(0, Math.min(formatDurationInput(duration), prev + seconds)));
   };
 
-  const formatDurationInput = (str: string) => {
+  const formatDurationInput = (str: string | number) => {
+    if (typeof str === "number") return str;
     const parts = str.split(":").map(Number);
     return parts.length === 2 ? parts[0] * 60 + parts[1] : 0;
   };
@@ -128,7 +129,7 @@ export default function AudioLibraryPage() {
                 <br />
                 <span className="text-accent">دروس التفسير والتلاوة</span>
               </h1>
-              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style="animation-delay: 100ms;">
+              <p className="text-lg md:text-xl text-text-muted max-w-2xl mx-auto arabic-text leading-relaxed animate-slide-up" style={{ animationDelay: "100ms" }}>
                 دروس تفسيرية للسور المقررة في المنهج - منظمة حسب السور مع مشغل صوتي متطور
               </p>
             </div>
@@ -187,8 +188,7 @@ export default function AudioLibraryPage() {
                 <GlassCardContent className="p-5">
                   <SearchBox
                     placeholder="ابحث في الدروس بالعنوان، السورة، المعلمة، أو الوصف..."
-                    value={query}
-                    onChange={setQuery}
+                    onSearch={setQuery}
                     loading={false}
                     autoFocus
                     suggestions={[]}

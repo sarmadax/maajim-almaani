@@ -70,7 +70,10 @@ export const pdfContent = {
       "derivations": [],
       "synonyms": [],
       "antonyms": [],
-      "rhetoric": []
+      "rhetoric": [],
+      "verses": [
+        { "surah": 1, "ayah": 1, "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" }
+      ]
     },
     {
       "id": 2,
@@ -91,7 +94,12 @@ export const pdfContent = {
         { "pair": ["الرحمن", "الرحيم"], "explanation": "اسمان مشتقان من الرحمة، فالرحمن ذو الرحمة الواسعة لجميع خلقه في الدنيا والآخرة، والرحيم ذو رحمة خاصة يختص بها المؤمنين في الآخرة" }
       ],
       "antonyms": [],
-      "rhetoric": []
+      "rhetoric": [],
+      "verses": [
+        { "surah": 1, "ayah": 2, "text": "الرَّحْمَٰنِ" },
+        { "surah": 1, "ayah": 3, "text": "الرَّحِيمِ" },
+        { "surah": 55, "ayah": 1, "text": "الرَّحْمَٰنُ" }
+      ]
     },
     {
       "id": 3,
@@ -112,7 +120,10 @@ export const pdfContent = {
         { "pair": ["الحمد", "الشكر"], "explanation": "الحمد هو الثناء بالقول على المحمود بصفاته اللازمة والمتعدية، والشكر لا يكون إلا على المتعدية، فالحمد أعم من الشكر من حيث ما يقعان عليه" }
       ],
       "antonyms": [],
-      "rhetoric": []
+      "rhetoric": [],
+      "verses": [
+        { "surah": 1, "ayah": 3, "text": "الرَّحِيمِ" }
+      ]
     },
     {
       "id": 4,
@@ -132,7 +143,11 @@ export const pdfContent = {
         { "pair": ["ملك", "مالك"], "explanation": "المَلك على وزن (فَعِل) صاحب السلطة والحكم، أما المالك على وزن (فَاعِل) فهو صاحب الشيء الذي يملك حق التصرف فيه" }
       ],
       "antonyms": [],
-      "rhetoric": []
+      "rhetoric": [],
+      "verses": [
+        { "surah": 1, "ayah": 3, "text": "رَبِّ" },
+        { "surah": 1, "ayah": 4, "text": "مَالِكِ يَوْمِ الدِّينِ" }
+      ]
     },
     {
       "id": 5,
@@ -147,7 +162,10 @@ export const pdfContent = {
       "derivations": [],
       "synonyms": [],
       "antonyms": [],
-      "rhetoric": []
+      "rhetoric": [],
+      "verses": [
+        { "surah": 1, "ayah": 3, "text": "الْعَالَمِينَ" }
+      ]
     },
     {
       "id": 6,
@@ -162,7 +180,10 @@ export const pdfContent = {
       "derivations": [],
       "synonyms": [],
       "antonyms": [],
-      "rhetoric": []
+      "rhetoric": [],
+      "verses": [
+        { "surah": 1, "ayah": 4, "text": "يَوْمِ الدِّينِ" }
+      ]
     },
     {
       "id": 7,
@@ -181,6 +202,10 @@ export const pdfContent = {
       ],
       "rhetoric": [
         { "ayah": "الصراط المستقيم", "type": "تشبيه", "explanation": "شبه الدين أو الحق بالطريق الواضح الذي لا اعوجاج فيه؛ تقريب لأمر معنوي بأمر محسوس، ووجه الشبه بينهما الوضوح والأمان" }
+      ],
+      "verses": [
+        { "surah": 1, "ayah": 6, "text": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ" },
+        { "surah": 1, "ayah": 7, "text": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ" }
       ]
     }
   ],
